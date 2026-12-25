@@ -8,7 +8,7 @@
 
 - name: "Research Interests"
   type: "text"
-  text: "Real-time AI systems that stay accurate and on time as workloads and available resources vary; DNN inference offloading between edge devices and servers; image transmission over unpredictable wireless bandwidth; the trade-off between data fidelity, transmission cost, and end-to-end deadlines."
+  text: "Real-time AI systems that stay accurate and on time as workloads and available resources vary; real-time scheduling of AI tasks that differ in priority and deadline; execution-time variability caused by input-dependent computation and by interference on shared processors and memory; DNN inference offloading between edge devices and servers; image transmission over unpredictable wireless bandwidth; the trade-off between data fidelity, transmission cost, and end-to-end deadlines."
 
 - name: "Education"
   entries:

@@ -63,8 +63,8 @@
         <div class="entry__date">{{ post.date | date: "%b. %Y" }}</div>
       </div>
       <div class="entry__row">
-        {% assign my_name = post.authorname | default: site.author.name %}{% capture me %}<span class="me">{{ my_name }}</span>{% endcapture %}
-        <div class="entry__sub">{{ post.authors | replace: my_name, me }}</div>
+        {% capture me %}<span class="me">{{ site.author.name }}</span>{% endcapture %}
+        <div class="entry__sub">{{ post.authors | replace: site.author.name, me }}</div>
         <div class="entry__loc">{{ post.venueshort | default: post.venue }}</div>
       </div>
       <ul class="entry__bullets">

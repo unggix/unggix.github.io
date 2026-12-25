@@ -173,7 +173,7 @@ a:hover { text-decoration: underline; }
 /* ---------- print ---------- */
 
 @media print {
-  @page { size: A4; margin: 12mm 15mm; }
+  @page { size: A4; margin: 10mm 15mm; }
 
   body { background: #fff; font-size: 10pt; }
   .no-print { display: none !important; }
@@ -187,8 +187,12 @@ a:hover { text-decoration: underline; }
 
   a { color: var(--accent) !important; }
 
-  .sec { margin-top: 10px; }
-  .entry { margin-bottom: 7px; }
+  /* Tight enough to keep the short CV on one page. */
+  .sec { margin-top: 8px; }
+  .sec__title { margin-bottom: 5px; }
+  .entry { margin-bottom: 5px; }
+  .entry__bullets { margin-top: 2px; }
+  .entry__bullets li { margin-bottom: 1px; line-height: 1.38; }
   .sec__title { break-after: avoid; }
   .entry { break-inside: avoid; }
 }

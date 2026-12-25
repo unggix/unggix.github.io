@@ -15,7 +15,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Ubuntu+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/fontawesome.css">
+  <link rel="stylesheet" href="/assets/css/academicons.min.css">
   <link rel="stylesheet" href="/assets/css/homepage.css">
 
   <script>
@@ -31,171 +33,111 @@
 </head>
 <body>
 
-<header class="nav">
-  <div class="nav__inner">
-    <nav class="nav__links">
-      <a href="#about">About</a>
-      <a href="#news">News</a>
-      <a href="#publications">Publications</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#cv">CV</a>
-      <a href="https://unggix.github.io/conference-info/">Conference Info</a>
+<div class="wrapper">
 
-    </nav>
-    <button class="nav__theme" id="theme-toggle" type="button" aria-label="Toggle dark mode">
-      <span class="nav__theme-light">Dark</span><span class="nav__theme-dark">Light</span>
-    </button>
+<header>
+  <img class="avatar" src="/images/{{ site.author.avatar }}" alt="{{ site.author.name }}" width="760" height="760">
+  <div>
+    <h1>{{ site.author.name }}</h1>
+    <p class="position">M.S. Student</p>
+    <p>Real-Time Computing Lab, <a href="https://www.dgist.ac.kr/">DGIST</a></p>
+    <p class="email"><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>
   </div>
+  <div class="icons">
+    {% if site.author.googlescholar %}<a href="{{ site.author.googlescholar }}" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a>{% endif %}
+    <a href="/cv/" aria-label="CV" title="CV"><i class="ai ai-cv" aria-hidden="true"></i></a>
+    {% if site.author.github %}<a href="https://github.com/{{ site.author.github }}" aria-label="GitHub" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>{% endif %}
+    {% if site.author.linkedin %}<a href="https://www.linkedin.com/in/{{ site.author.linkedin }}" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>{% endif %}
+  </div>
+  <nav>
+    <a href="https://unggix.github.io/conference-info/">Conference Info</a>
+    <button id="theme-toggle" type="button" aria-label="Toggle dark mode"><span class="to-dark">Dark</span><span class="to-light">Light</span></button>
+  </nav>
 </header>
 
-<main class="wrap">
+<main>
 
-  <section id="about" class="intro">
-    <div class="intro__head">
-      <img class="intro__photo" src="/images/{{ site.author.avatar }}" alt="{{ site.author.name }}" width="104" height="104">
-      <div>
-        <h1 class="intro__name">{{ site.author.name }}</h1>
-        <p class="intro__meta">
-          M.S. Student, Computer Science<br>
-          Real-Time Computing Lab, DGIST<br>
-          <span class="dim">{{ site.author.location }}</span>
-        </p>
-      </div>
-    </div>
-
+  <section id="about">
+    <h2>About Me</h2>
     {{ content }}
-
-    <p class="links">
-      <a href="#cv">CV</a>
-      {% if site.author.googlescholar %}<span class="sep">/</span><a href="{{ site.author.googlescholar }}">Google Scholar</a>{% endif %}
-      {% if site.author.github %}<span class="sep">/</span><a href="https://github.com/{{ site.author.github }}">GitHub</a>{% endif %}
-      {% if site.author.linkedin %}<span class="sep">/</span><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>{% endif %}
-      <span class="sep">/</span><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
-    </p>
   </section>
 
   <section id="news">
     <h2>News</h2>
-    <ul class="news">
+    <ul>
       {% for item in site.data.news %}
-      <li class="news__row">
-        <div class="news__date">{{ item.date }}</div>
-        <div class="news__text">{{ item.text }}</div>
-      </li>
+      <li><strong>[{{ item.date }}]</strong> {{ item.text }}</li>
       {% endfor %}
     </ul>
   </section>
 
   <section id="publications">
     <h2>Publications</h2>
-    <ol class="pubs">
-      {% for post in site.publications reversed %}
-      <li class="pub">
-        <div class="pub__title">
-          {% if post.paperurl %}<a href="{{ post.paperurl }}">{{ post.title }}</a>{% else %}{{ post.title }}{% endif %}
-        </div>
-        {% if post.authors %}
-        {% capture me %}<span class="me">{{ site.author.name }}</span>{% endcapture %}
-        <div class="pub__authors">{{ post.authors | replace: site.author.name, me }}</div>
-        {% endif %}
-        <div class="pub__venue">
-          <em>{{ post.venueshort | default: post.venue }}</em>{% if post.date %}, {{ post.date | date: "%B %Y" }}{% endif %}
-        </div>
-        {% if post.paperurl or post.ieeeurl %}
-        <p class="pub__links">
+    {% for post in site.publications reversed %}
+    <div class="pub">
+      <div class="side">
+        <span class="badge">{{ post.venueshort | default: post.venue }}</span>
+        {% if post.teaser %}<a href="{{ post.teaser }}"><img src="{{ post.teaser }}" alt="{{ post.teaseralt | escape }}"></a>{% if post.teasercredit %}<small>{{ post.teasercredit }}</small>{% endif %}{% endif %}
+      </div>
+      <div>
+        <div class="title">{% if post.paperurl %}<a href="{{ post.paperurl }}">{{ post.title }}</a>{% else %}{{ post.title }}{% endif %}</div>
+        {% if post.authors %}{% capture me %}<strong>{{ site.author.name }}</strong>{% endcapture %}<div>{{ post.authors | replace: site.author.name, me }}</div>{% endif %}
+        <div><em>{{ post.venue }}</em></div>
+        <div class="btns">
           {% if post.paperurl %}<a href="{{ post.paperurl }}">PDF</a>{% endif %}
-          {% if post.paperurl and post.ieeeurl %}<span class="sep">/</span>{% endif %}
           {% if post.ieeeurl %}<a href="{{ post.ieeeurl }}">IEEE Xplore</a>{% endif %}
-        </p>
-        {% endif %}
-      </li>
-      {% endfor %}
-    </ol>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
   </section>
 
   <section id="experience">
     <h2>Experience</h2>
-    <ul class="exp">
-      {% for job in site.data.experience %}
-      <li class="exp__item">
-        <div class="exp__head">
-          <div class="exp__role">{{ job.role }}</div>
-          <div class="exp__period">{{ job.period }}</div>
-        </div>
-        <div class="exp__org">{{ job.org }}</div>
-        {% if job.details %}
-        <ul class="exp__details">
-          {% for d in job.details %}<li>{{ d }}</li>{% endfor %}
-        </ul>
-        {% endif %}
-      </li>
-      {% endfor %}
-    </ul>
+    {% for job in site.data.experience %}
+    <div class="item">
+      <div class="line"><span class="title">{{ job.role }}</span><span>{{ job.period | replace: " — ", " – " }}</span></div>
+      <div>{{ job.org }}</div>
+      {% if job.details %}<ul>{% for d in job.details %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+
+  <section id="teaching">
+    <h2>Teaching</h2>
+    {% for t in site.data.teaching %}
+    <div class="item">
+      <div class="line"><span class="title">{{ t.role }}, {{ t.course }}</span><span>{{ t.period }}</span></div>
+      <div>{{ t.org }}</div>
+    </div>
+    {% endfor %}
   </section>
 
   <section id="projects">
     <h2>Projects</h2>
-    <ul class="proj">
-      {% for p in site.data.projects %}
-      <li class="proj__item">
-        <div class="proj__head">
-          <div class="proj__name">{{ p.name }}</div>
-          <div class="proj__period">{{ p.period }}</div>
-        </div>
-        {% if p.summary %}<div class="proj__summary">{{ p.summary }}</div>{% endif %}
-        {% if p.details %}
-        <ul class="proj__details">
-          {% for d in p.details %}<li>{{ d }}</li>{% endfor %}
-        </ul>
-        {% endif %}
-        {% if p.links %}
-        <p class="proj__links">
-          {% for l in p.links %}{% unless forloop.first %}<span class="sep">/</span>{% endunless %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}
-        </p>
-        {% endif %}
-      </li>
-      {% endfor %}
-    </ul>
+    {% for p in site.data.projects %}
+    <div class="item">
+      <div class="line"><span class="title">{{ p.name }}</span><span>{{ p.period }}</span></div>
+      {% if p.summary %}<div>{{ p.summary }}</div>{% endif %}
+      {% if p.details %}<ul>{% for d in p.details %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}
+      {% if p.links %}<div class="btns">{% for l in p.links %}<a href="{{ l.url }}">{{ l.label }}</a> {% endfor %}</div>{% endif %}
+    </div>
+    {% endfor %}
   </section>
 
-  <section id="cv">
-    <h2>CV</h2>
-    <p>Education, research experience, skills, and publications in full — <a href="/cv/">read the CV</a>.</p>
-  </section>
+  <footer>Last updated {{ site.time | date: "%B %Y" }}. Based on the <a href="https://github.com/yaoyao-liu/minimal-light">Minimal Light</a> theme.</footer>
 
 </main>
-
-<footer class="foot">
-  <p>Last updated {{ site.time | date: "%B %Y" }}. Built with Jekyll, hosted on GitHub Pages.</p>
-</footer>
+</div>
 
 <script>
-  (function () {
+  document.getElementById('theme-toggle').addEventListener('click', function () {
     var root = document.documentElement;
-    document.getElementById('theme-toggle').addEventListener('click', function () {
-      var dark = root.getAttribute('data-theme') === 'dark';
-      if (dark) { root.removeAttribute('data-theme'); }
-      else { root.setAttribute('data-theme', 'dark'); }
-      try { localStorage.setItem('theme', dark ? 'light' : 'dark'); } catch (e) {}
-    });
-
-
-    var links = Array.prototype.slice.call(
-      document.querySelectorAll('.nav__links a[href^="#"]')
-    );
-    var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
-    var obs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var i = sections.indexOf(en.target);
-        if (i < 0) return;
-        links.forEach(function (l) { l.classList.remove('is-active'); });
-        links[i].classList.add('is-active');
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    sections.forEach(function (s) { if (s) obs.observe(s); });
-  })();
+    var dark = root.getAttribute('data-theme') === 'dark';
+    if (dark) { root.removeAttribute('data-theme'); }
+    else { root.setAttribute('data-theme', 'dark'); }
+    try { localStorage.setItem('theme', dark ? 'light' : 'dark'); } catch (e) {}
+  });
 </script>
 
 </body>

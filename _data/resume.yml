@@ -1,84 +1,66 @@
-# CV content. Drives both /cv/ and the generated PDF.
+# CV content. Drives /cv/ and the generated PDF (files/Unggi_Lee_CV.pdf).
 #
-# Each section renders its heading with the first three letters accented.
-# Entry shape: title / subtitle / location / period / bullets
-# Set `type: skills` for a label-value block instead, or `type: publications`
-# to pull from the _publications collection.
+# Entry shape: year / title / org (after the title) / note (grey) / text
+# `type: text`          a plain paragraph
+# `type: skills`        a label-value block
+# `type: publications`  pulls from the _publications collection
+# `subtitle`            optional bold line under the heading
+
+- name: "Research Interests"
+  type: "text"
+  text: "Real-time AI systems that stay accurate and on time as workloads and available resources vary; DNN inference offloading between edge devices and servers; image transmission over unpredictable wireless bandwidth; the trade-off between data fidelity, transmission cost, and end-to-end deadlines."
 
 - name: "Education"
   entries:
-    - title: "Daegu Gyeongbuk Institute of Science and Technology (DGIST)"
-      subtitle: "M.S. in Electrical Engineering and Computer Science"
-      location: "Daegu, S.Korea"
-      period: "Feb. 2026 - Feb. 2028 (Expected)"
-      bullets:
-        - "Real-Time Computing Lab (RTCL)"
+    - year: "2026–Now"
+      title: "Daegu Gyeongbuk Institute of Science and Technology (DGIST)"
+      text: "M.S. in Electrical Engineering and Computer Science (expected Feb. 2028)"
 
-    - title: "Daegu Gyeongbuk Institute of Science and Technology (DGIST)"
-      subtitle: "B.S. in Electrical Engineering and Computer Science"
-      location: "Daegu, S.Korea"
-      period: "Feb. 2020 - Feb. 2026"
-      bullets:
-        - "Total GPA of 3.82 / 4.30"
+    - year: "2020–26"
+      title: "Daegu Gyeongbuk Institute of Science and Technology (DGIST)"
+      text: "B.S. in Electrical Engineering and Computer Science, <em>Cum Laude</em>, GPA 3.82 / 4.30"
 
-- name: "Research Interests"
-  only: "academic"
-  type: "text"
-  text: "Real-time systems; DNN inference offloading between edge devices and servers; image compression and transmission under unpredictable bandwidth; the trade-off between data fidelity, transmission cost, and end-to-end deadlines."
-
-- name: "Research Experience"
-  entries:
-    - title: "Real-Time Computing Lab (RTCL), DGIST"
-      subtitle: "Graduate Research Assistant"
-      location: "Daegu, S.Korea"
-      period: "Feb. 2026 - Present"
-      bullets:
-        - "Real-time systems, with a focus on DNN inference offloading between edge devices and servers under latency constraints."
-        - "Image offloading for real-time DNN inference: keeping inference accurate at the deadline when wireless bandwidth is hard to predict."
+    - year: "2023"
+      title: "University of California, Los Angeles (UCLA)"
+      text: "Summer Session (Jun.–Aug.)"
 
 - name: "Publications"
   type: "publications"
 
+- name: "Research Experience"
+  entries:
+    - year: "2026–Now"
+      title: "Real-Time Computing Lab (RTCL)"
+      org: "DGIST"
+      note: "Graduate Research Assistant"
+      text: "Real-time systems, with a focus on DNN inference offloading between edge devices and servers under latency constraints. Current work is on image offloading: keeping inference accurate at the deadline when wireless bandwidth is hard to predict."
+
+    - year: "2025"
+      title: "WardrobeRL"
+      note: "Reinforcement Learning course project, published at ICTC 2025"
+      text: "A model-free PPO framework that assembles top-bottom outfit pairs from a natural-language style prompt, rewarded by CLIP similarity fused with a learned proxy for human preference."
+
+    - year: "2024"
+      title: "Noise Map-Driven Dynamic Frame Processing for Improved Object Detection in Low-Light Conditions"
+      note: "Undergraduate Group Research Program (UGRP), DGIST, team of four"
+      text: "Placed an enhancement front-end before YOLO (Zero-DCE for low-light enhancement, CBDNet for noise-map estimation, MFDNet for denoising), integrated into the detector’s data loader. Held the pipeline to real time by processing one frame in five at 20 FPS, exploiting temporal redundancy between frames. Improved mAP by roughly 1% over the unenhanced baseline on BDD100k."
+
 - name: "Teaching Experience"
+  subtitle: "Teaching assistant"
   entries:
-    - title: "Computer Algorithms, DGIST"
-      subtitle: "Teaching Assistant"
-      location: "Daegu, S.Korea"
-      period: "Fall 2026"
-
-- name: "Project Experience"
-  entries:
-    - title: "WardrobeRL: Prompt-Aware Reinforcement Learning Based Top-Bottom Recommendation"
-      subtitle: "Reinforcement Learning course project, published at ICTC 2025"
-      location: "Daegu, S.Korea"
-      period: "2025"
-      bullets:
-        - "A model-free PPO framework that assembles top-bottom outfit pairs from a natural-language style prompt, rewarded by CLIP similarity fused with a learned proxy for human preference."
-
-    - title: "Noise Map-Driven Dynamic Frame Processing for Improved Object Detection in Low-Light Conditions"
-      subtitle: "Undergraduate Group Research Program (UGRP), Team of Four"
-      location: "Daegu, S.Korea"
-      period: "2024"
-      bullets:
-        - "Placed an enhancement front-end before YOLO — Zero-DCE for low-light enhancement, CBDNet for noise-map estimation, and MFDNet for denoising — integrated directly into the detector's data loader."
-        - "Held the pipeline to real time by exploiting temporal redundancy between frames, processing one frame in five at 20 FPS."
-        - "Improved mAP by roughly 1% over the unenhanced baseline on BDD100k."
-
-- name: "International Experience"
-  entries:
-    - title: "University of California, Los Angeles (UCLA)"
-      subtitle: "Summer Session"
-      location: "Los Angeles, CA, USA"
-      period: "Jun. - Aug. 2023"
+    - year: "2026"
+      title: "Computer Algorithms"
+      org: "DGIST"
+      note: "Fall semester"
 
 - name: "Skills"
   type: "skills"
   skills:
     - label: "Programming"
       value: "C, C++, Python"
-    - label: "Deep Learning"
+    - label: "Deep learning"
       value: "PyTorch"
-    - label: "Computer Vision"
+    - label: "Computer vision"
       value: "OpenCV"
     - label: "Tools"
       value: "Docker, Linux, Git"

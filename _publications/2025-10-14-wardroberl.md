@@ -7,6 +7,8 @@ date: 2025-10-14
 authors: 'Minseok Oh, Unggi Lee, Hyunmin Kim, Dooseok Lee'
 venue: '2025 16th International Conference on Information and Communication Technology Convergence (ICTC)'
 venueshort: 'ICTC 2025'
+venuename: 'International Conference on Information and Communication Technology Convergence'
+venueabbr: 'ICTC'
 teaser: '/images/publications/wardroberl.webp'
 teaseralt: 'WardrobeRL pipeline: an RL agent picks clothes from clustered images, a virtual try-on model renders them, and a proxy model scores the result to update the agent'
 teasercredit: '© 2025 IEEE'

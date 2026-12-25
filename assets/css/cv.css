@@ -43,7 +43,7 @@ h1 { font: 400 24.8pt/1 "LM Mono 12", monospace; margin-bottom: 8pt; }
 h2 {
   font: 700 12pt/1.1 "TeX Gyre Heros", Helvetica, Arial, sans-serif;
   text-transform: uppercase;
-  margin: 16pt 0 7pt;
+  margin: 14pt 0 6pt;
   break-after: avoid;
 }
 h3 { font-size: 10pt; margin-bottom: 6.5pt; break-after: avoid; }
@@ -53,7 +53,7 @@ h3 { font-size: 10pt; margin-bottom: 6.5pt; break-after: avoid; }
 .mono i { width: 18pt; color: #888; line-height: 1; }
 
 .entry { display: grid; grid-template-columns: 54.4pt 1fr; break-inside: avoid; }
-.entry + .entry { margin-top: 7pt; }
+.entry + .entry { margin-top: 6pt; }
 .note { color: #888; }
 u { text-underline-offset: 1.5pt; text-decoration-thickness: 0.4pt; }
 
@@ -63,7 +63,7 @@ u { text-underline-offset: 1.5pt; text-decoration-thickness: 0.4pt; }
 @media print {
   @page {
     size: A4;
-    margin: 15mm 15mm 20mm;
+    margin: 14mm 15mm 17mm;
     @bottom-left { content: "Unggi Lee – "; font: 10pt "Libertinus Serif", serif; white-space: pre; text-align: right; width: 48%; }
     @bottom-center { content: "CV"; font: 10pt "Libertinus Serif", serif; white-space: pre; font-weight: 700; width: 4%; }
     @bottom-right { content: " – " counter(page) " / " counter(pages); font: 10pt "Libertinus Serif", serif; white-space: pre; text-align: left; width: 48%; }

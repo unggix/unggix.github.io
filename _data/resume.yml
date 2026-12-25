@@ -39,6 +39,13 @@
 - name: "Publications"
   type: "publications"
 
+- name: "Teaching Experience"
+  entries:
+    - title: "Computer Algorithms, DGIST"
+      subtitle: "Teaching Assistant"
+      location: "Daegu, S.Korea"
+      period: "Fall 2026"
+
 - name: "Project Experience"
   entries:
     - title: "WardrobeRL: Prompt-Aware Reinforcement Learning Based Top-Bottom Recommendation"

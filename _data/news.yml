@@ -2,7 +2,7 @@
 # date: short label in the left column. text: supports inline HTML.
 
 - date: "Feb 2026"
-  text: 'Started my <strong>M.S. in Computer Science at DGIST</strong>, joining the <strong>Real-Time Computing Lab</strong> — working on DNN inference offloading for real-time systems.'
+  text: 'Started my <strong>M.S. in Electrical Engineering and Computer Science at DGIST</strong>, joining the <strong>Real-Time Computing Lab</strong> — working on DNN inference offloading for real-time systems.'
 
 - date: "Feb 2026"
   text: 'Received my <strong>B.S. in Electrical Engineering and Computer Science</strong> from DGIST.'

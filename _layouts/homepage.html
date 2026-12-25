@@ -75,7 +75,10 @@
     <h2>Publications</h2>
     {% for post in site.publications reversed %}
     <div class="pub">
-      <div><span class="badge">{{ post.venueshort | default: post.venue }}</span></div>
+      <div class="side">
+        <span class="badge">{{ post.venueshort | default: post.venue }}</span>
+        {% if post.teaser %}<a href="{{ post.teaser }}"><img src="{{ post.teaser }}" alt="{{ post.teaseralt | escape }}"></a>{% if post.teasercredit %}<small>{{ post.teasercredit }}</small>{% endif %}{% endif %}
+      </div>
       <div>
         <div class="title">{% if post.paperurl %}<a href="{{ post.paperurl }}">{{ post.title }}</a>{% else %}{{ post.title }}{% endif %}</div>
         {% if post.authors %}{% capture me %}<strong>{{ site.author.name }}</strong>{% endcapture %}<div>{{ post.authors | replace: site.author.name, me }}</div>{% endif %}
@@ -96,6 +99,16 @@
       <div class="line"><span class="title">{{ job.role }}</span><span>{{ job.period | replace: " — ", " – " }}</span></div>
       <div>{{ job.org }}</div>
       {% if job.details %}<ul>{% for d in job.details %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+
+  <section id="teaching">
+    <h2>Teaching</h2>
+    {% for t in site.data.teaching %}
+    <div class="item">
+      <div class="line"><span class="title">{{ t.role }}, {{ t.course }}</span><span>{{ t.period }}</span></div>
+      <div>{{ t.org }}</div>
     </div>
     {% endfor %}
   </section>

@@ -6,35 +6,26 @@
   <title>CV — {{ site.author.name }}</title>
   <meta name="description" content="Curriculum vitae of {{ site.author.name }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/fontawesome.css">
   <link rel="stylesheet" href="/assets/css/cv.css">
 </head>
 <body>
 
 <div class="bar no-print">
   <a href="/">&larr; Home</a>
-  <span>
-    <a href="/cv/academic/">Academic CV</a>
-    <a href="/files/{{ site.author.name | replace: ' ', '_' }}_CV.pdf">Download PDF</a>
-  </span>
+  <a href="/files/{{ site.author.name | replace: ' ', '_' }}_CV.pdf">Download PDF</a>
 </div>
 
 <main class="sheet">
 
-  <header class="head">
-    <img class="head__photo" src="/images/{{ site.author.avatar }}" alt="{{ site.author.name }}">
-    <div class="head__body">
-      <h1 class="head__name">{{ site.author.name }}</h1>
-      <p class="head__tag">Real-time systems &middot; DNN inference offloading &middot; Image compression</p>
-      <p class="head__contact">
-        <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
-        <span class="pipe">|</span><a href="{{ site.url }}">{{ site.url | remove: "https://" }}</a>
-        <span class="pipe">|</span><a href="https://github.com/{{ site.author.github }}">github.com/{{ site.author.github }}</a>
-        <span class="pipe">|</span><a href="{{ site.author.googlescholar }}">Google Scholar</a>
-        <span class="pipe">|</span>{{ site.author.location }}
+  <header>
+    <h1>{{ site.author.name }}</h1>
+    <div class="contact">
+      <p>Real-Time Computing Lab (RTCL)<br>DGIST<br>{{ site.author.location }}</p>
+      <p class="mono">
+        <i class="fas fa-envelope" aria-hidden="true"></i><a class="plain" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a><br>
+        <i class="fas fa-home" aria-hidden="true"></i><a href="{{ site.url }}">{{ site.url | remove: "https://" }}</a><br>
+        <i class="fab fa-github" aria-hidden="true"></i><a href="https://github.com/{{ site.author.github }}">github.com/{{ site.author.github }}</a>
       </p>
     </div>
   </header>
@@ -44,52 +35,42 @@
     with academicpages and silently won the name collision.
   {% endcomment %}
   {% for sec in site.data.resume %}
-  {% if sec.only and sec.only != "short" %}{% continue %}{% endif %}
-  <section class="sec">
-    <h2 class="sec__title">{{ sec.name }}</h2>
+  <section>
+    <h2>{{ sec.name }}</h2>
+    {% if sec.subtitle %}<h3>{{ sec.subtitle }}</h3>{% endif %}
 
-    {% if sec.type == "skills" %}
-    <table class="skills">
-      {% for s in sec.skills %}
-      <tr><th>{{ s.label }}</th><td>{{ s.value }}</td></tr>
+    {% if sec.type == "text" %}
+    <p>{{ sec.text }}</p>
+
+    {% elsif sec.type == "skills" %}
+    <dl class="skills">
+      {% for s in sec.skills %}<dt>{{ s.label }}</dt><dd>{{ s.value }}</dd>
       {% endfor %}
-    </table>
+    </dl>
 
     {% elsif sec.type == "publications" %}
     {% for post in site.publications reversed %}
-    <article class="entry">
-      <div class="entry__row">
-        <div class="entry__title">{{ post.title }}</div>
-        <div class="entry__date">{{ post.date | date: "%b. %Y" }}</div>
+    {% capture me %}<u>{{ site.author.name }}</u>{% endcapture %}
+    <div class="entry">
+      <div>{{ post.date | date: "%Y" }}</div>
+      <div>
+        <strong>{% if post.ieeeurl %}<a href="{{ post.ieeeurl }}">{{ post.title }}</a>{% else %}{{ post.title }}{% endif %}</strong><br>
+        {{ post.authors | replace: site.author.name, me }}<br>
+        <em>{{ post.venuename | default: post.venue }}{% if post.venueabbr %} (<strong>{{ post.venueabbr }}</strong>){% endif %}</em>
       </div>
-      <div class="entry__row">
-        {% capture me %}<span class="me">{{ site.author.name }}</span>{% endcapture %}
-        <div class="entry__sub">{{ post.authors | replace: site.author.name, me }}</div>
-        <div class="entry__loc">{{ post.venueshort | default: post.venue }}</div>
-      </div>
-      <ul class="entry__bullets">
-        <li>{{ post.venue }}{% if post.paperurl %} &mdash; <a href="{{ post.paperurl }}">PDF</a>{% endif %}{% if post.ieeeurl %} / <a href="{{ post.ieeeurl }}">IEEE Xplore</a>{% endif %}</li>
-      </ul>
-    </article>
+    </div>
     {% endfor %}
 
     {% else %}
     {% for e in sec.entries %}
-    <article class="entry">
-      <div class="entry__row">
-        <div class="entry__title">{{ e.title }}</div>
-        <div class="entry__date">{{ e.period }}</div>
+    <div class="entry">
+      <div>{{ e.year }}</div>
+      <div>
+        <strong>{{ e.title }}</strong>{% if e.org %}, {{ e.org }}{% endif %}
+        {% if e.note %}<br><em class="note">{{ e.note }}</em>{% endif %}
+        {% if e.text %}<br>{{ e.text }}{% endif %}
       </div>
-      <div class="entry__row">
-        <div class="entry__sub">{{ e.subtitle }}</div>
-        <div class="entry__loc">{{ e.location }}</div>
-      </div>
-      {% if e.bullets %}
-      <ul class="entry__bullets">
-        {% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}
-      </ul>
-      {% endif %}
-    </article>
+    </div>
     {% endfor %}
     {% endif %}
   </section>

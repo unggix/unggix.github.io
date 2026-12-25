@@ -15,7 +15,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Ubuntu+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/fontawesome.css">
+  <link rel="stylesheet" href="/assets/css/academicons.min.css">
   <link rel="stylesheet" href="/assets/css/homepage.css">
 
   <script>
@@ -31,25 +33,23 @@
 </head>
 <body>
 
-<div class="page">
+<div class="wrapper">
 
-<header class="side">
-  <img class="photo" src="/images/{{ site.author.avatar }}" alt="{{ site.author.name }}" width="760" height="760">
-  <div class="who">
+<header>
+  <img class="avatar" src="/images/{{ site.author.avatar }}" alt="{{ site.author.name }}" width="760" height="760">
+  <div>
     <h1>{{ site.author.name }}</h1>
-    <p>M.S. student, Computer Science<br>Real-Time Computing Lab, DGIST<br>{{ site.author.location }}</p>
-    <ul class="contact">
-      <li><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>
-      {% if site.author.googlescholar %}<li><a href="{{ site.author.googlescholar }}">Google Scholar</a></li>{% endif %}
-      {% if site.author.github %}<li><a href="https://github.com/{{ site.author.github }}">GitHub</a></li>{% endif %}
-      {% if site.author.linkedin %}<li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a></li>{% endif %}
-    </ul>
+    <p class="position">M.S. Student</p>
+    <p>Real-Time Computing Lab, <a href="https://www.dgist.ac.kr/">DGIST</a></p>
+    <p class="email"><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>
+  </div>
+  <div class="icons">
+    {% if site.author.googlescholar %}<a href="{{ site.author.googlescholar }}" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a>{% endif %}
+    <a href="/cv/" aria-label="CV" title="CV"><i class="ai ai-cv" aria-hidden="true"></i></a>
+    {% if site.author.github %}<a href="https://github.com/{{ site.author.github }}" aria-label="GitHub" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>{% endif %}
+    {% if site.author.linkedin %}<a href="https://www.linkedin.com/in/{{ site.author.linkedin }}" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>{% endif %}
   </div>
   <nav>
-    <a href="#publications">Publications</a>
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="/cv/">CV</a>
     <a href="https://unggix.github.io/conference-info/">Conference Info</a>
     <button id="theme-toggle" type="button" aria-label="Toggle dark mode"><span class="to-dark">Dark</span><span class="to-light">Light</span></button>
   </nav>
@@ -58,99 +58,61 @@
 <main>
 
   <section id="about">
+    <h2>About Me</h2>
     {{ content }}
   </section>
 
-  {%- comment -%}
-    Drawn like a real-time schedule: one row per task, a bar while it runs.
-    Rows come from _data/timeline.yml; the axis covers `first` up to the end of this year.
-  {%- endcomment -%}
-  {% assign first = site.data.timeline.first %}
-  {% assign this_year = site.time | date: "%Y" | plus: 0 %}
-  {% assign years = this_year | minus: first | plus: 1 %}
-  {% assign months = years | times: 12.0 %}
-  {% assign now = this_year | minus: first | times: 12 %}
-  {% assign now_m = site.time | date: "%-m" | plus: 0 %}
-  {% assign now = now | plus: now_m %}
-  <figure class="sched" aria-label="Timeline of study and research, by year" style="--years:{{ years }}">
-    {% for t in site.data.timeline.tasks %}
-    {% assign s = t.start | split: "-" %}
-    {% assign sm = s[1] | plus: 0 | minus: 1 %}
-    {% assign a = s[0] | minus: first | times: 12 | plus: sm %}
-    {% if t.end %}
-      {% assign e = t.end | split: "-" %}
-      {% assign em = e[1] | plus: 0 %}
-      {% assign b = e[0] | minus: first | times: 12 | plus: em %}
-    {% else %}{% assign b = now %}{% endif %}
-    {% assign w = b | minus: a %}
-    <div class="task">
-      <span class="name">{{ t.name }}</span>
-      <span class="lane"><i class="{% if t.point %}point{% elsif t.end %}done{% else %}running{% endif %}" style="left:{{ a | divided_by: months | times: 100 | round: 2 }}%;width:{{ w | divided_by: months | times: 100 | round: 2 }}%"></i></span>
-    </div>
-    {% endfor %}
-    <div class="task axis" aria-hidden="true">
-      <span class="name"></span>
-      <span class="lane">{% for y in (first..this_year) %}<span>{{ y }}</span>{% endfor %}</span>
-    </div>
-  </figure>
-
   <section id="news">
     <h2>News</h2>
-    <dl class="rows">
+    <ul>
       {% for item in site.data.news %}
-      <div><dt>{{ item.date }}</dt><dd>{{ item.text }}</dd></div>
-      {% endfor %}
-    </dl>
-  </section>
-
-  <section id="publications">
-    <h2>Publications</h2>
-    <ul class="pubs">
-      {% for post in site.publications reversed %}
-      <li>
-        <span class="title">{{ post.title }}</span><br>
-        {% if post.authors %}{% capture me %}<b>{{ site.author.name }}</b>{% endcapture %}{{ post.authors | replace: site.author.name, me }}<br>{% endif %}
-        <em>{{ post.venueshort | default: post.venue }}</em>{% if post.pages %}, pp. {{ post.pages | replace: "-", "–" }}{% endif %}
-        {% if post.paperurl %}<a class="ref" href="{{ post.paperurl }}">PDF</a>{% endif %}
-        {% if post.ieeeurl %}<a class="ref" href="{{ post.ieeeurl }}">IEEE Xplore</a>{% endif %}
-      </li>
+      <li><strong>[{{ item.date }}]</strong> {{ item.text }}</li>
       {% endfor %}
     </ul>
   </section>
 
+  <section id="publications">
+    <h2>Publications</h2>
+    {% for post in site.publications reversed %}
+    <div class="pub">
+      <div><span class="badge">{{ post.venueshort | default: post.venue }}</span></div>
+      <div>
+        <div class="title">{% if post.paperurl %}<a href="{{ post.paperurl }}">{{ post.title }}</a>{% else %}{{ post.title }}{% endif %}</div>
+        {% if post.authors %}{% capture me %}<strong>{{ site.author.name }}</strong>{% endcapture %}<div>{{ post.authors | replace: site.author.name, me }}</div>{% endif %}
+        <div><em>{{ post.venue }}</em></div>
+        <div class="btns">
+          {% if post.paperurl %}<a href="{{ post.paperurl }}">PDF</a>{% endif %}
+          {% if post.ieeeurl %}<a href="{{ post.ieeeurl }}">IEEE Xplore</a>{% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+
   <section id="experience">
     <h2>Experience</h2>
-    <dl class="rows">
-      {% for job in site.data.experience %}
-      <div>
-        <dt>{{ job.period | replace: " — ", "–" }}</dt>
-        <dd>
-          <span class="title">{{ job.role }}</span>, {{ job.org }}
-          {% for d in job.details %}<p>{{ d }}</p>{% endfor %}
-        </dd>
-      </div>
-      {% endfor %}
-    </dl>
+    {% for job in site.data.experience %}
+    <div class="item">
+      <div class="line"><span class="title">{{ job.role }}</span><span>{{ job.period | replace: " — ", " – " }}</span></div>
+      <div>{{ job.org }}</div>
+      {% if job.details %}<ul>{% for d in job.details %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    {% endfor %}
   </section>
 
   <section id="projects">
     <h2>Projects</h2>
-    <dl class="rows">
-      {% for p in site.data.projects %}
-      <div>
-        <dt>{{ p.period }}</dt>
-        <dd>
-          <span class="title">{{ p.name }}</span>
-          {% if p.summary %}<p>{{ p.summary }}</p>{% endif %}
-          {% if p.details %}<ul>{% for d in p.details %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}
-          {% for l in p.links %}<a class="ref" href="{{ l.url }}">{{ l.label }}</a> {% endfor %}
-        </dd>
-      </div>
-      {% endfor %}
-    </dl>
+    {% for p in site.data.projects %}
+    <div class="item">
+      <div class="line"><span class="title">{{ p.name }}</span><span>{{ p.period }}</span></div>
+      {% if p.summary %}<div>{{ p.summary }}</div>{% endif %}
+      {% if p.details %}<ul>{% for d in p.details %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}
+      {% if p.links %}<div class="btns">{% for l in p.links %}<a href="{{ l.url }}">{{ l.label }}</a> {% endfor %}</div>{% endif %}
+    </div>
+    {% endfor %}
   </section>
 
-  <footer>Last updated {{ site.time | date: "%B %Y" }}</footer>
+  <footer>Last updated {{ site.time | date: "%B %Y" }}. Based on the <a href="https://github.com/yaoyao-liu/minimal-light">Minimal Light</a> theme.</footer>
 
 </main>
 </div>

@@ -96,8 +96,8 @@
           {% if post.paperurl %}<a href="{{ post.paperurl }}">{{ post.title }}</a>{% else %}{{ post.title }}{% endif %}
         </div>
         {% if post.authors %}
-        {% capture me %}<span class="me">{{ site.author.name }}</span>{% endcapture %}
-        <div class="pub__authors">{{ post.authors | replace: site.author.name, me }}</div>
+        {% assign my_name = post.authorname | default: site.author.name %}{% capture me %}<span class="me">{{ my_name }}</span>{% endcapture %}
+        <div class="pub__authors">{{ post.authors | replace: my_name, me }}</div>
         {% endif %}
         <div class="pub__venue">
           <em>{{ post.venueshort | default: post.venue }}</em>{% if post.date %}, {{ post.date | date: "%B %Y" }}{% endif %}

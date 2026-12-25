@@ -24,7 +24,7 @@
 - name: "Research Interests"
   only: "academic"
   type: "text"
-  text: "Real-time systems; DNN inference offloading between edge devices and servers; image-adaptive compression under bandwidth variation; the trade-off between data fidelity, transmission cost, and end-to-end deadlines."
+  text: "Real-time systems; DNN inference offloading between edge devices and servers; image compression and transmission under unpredictable bandwidth; the trade-off between data fidelity, transmission cost, and end-to-end deadlines."
 
 - name: "Research Experience"
   entries:
@@ -34,7 +34,7 @@
       period: "Feb. 2026 - Present"
       bullets:
         - "Real-time systems, with a focus on DNN inference offloading between edge devices and servers under latency constraints."
-        - "Image-adaptive JPEG compression: per-image quality factor and quantization table optimization, so that offloaded inference holds up under variable network bandwidth."
+        - "Image offloading for real-time DNN inference: keeping inference accurate at the deadline when wireless bandwidth is hard to predict."
 
 - name: "Publications"
   type: "publications"

@@ -6,7 +6,7 @@
   period: "Feb 2026 — Present"
   details:
     - "Real-time systems, with a focus on DNN inference offloading between edge devices and servers under latency constraints."
-    - "Image-adaptive JPEG compression: per-image quality factor and quantization table optimization for offloaded inference under variable network bandwidth."
+    - "Image offloading for real-time DNN inference: keeping inference accurate at the deadline when wireless bandwidth is hard to predict."
 
 - role: "Undergraduate Group Research Program (UGRP)"
   org: "DGIST"
